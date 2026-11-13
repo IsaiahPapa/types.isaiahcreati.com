@@ -15,6 +15,8 @@ export interface ThrowItemSettings {
     positionSelection: { type: "random" };
     /** How long food residue remains after impact, including its fade. Omitted legacy settings use the default. */
     splatDurationMs?: number;
+    /** Sound volume from 0 (muted) to 100. Omitted legacy values use 35. */
+    volume?: number;
 }
 
 /** Transport-independent renderer input. Coordinates use top-left origin, in [0, 1]. */
@@ -25,6 +27,8 @@ export interface ResolvedThrow {
     seed: number;
     /** Resolved post-impact food residue lifetime, including fade; always present on delivered throws. */
     splatDurationMs?: number;
+    /** Sound volume from 0 (muted) to 100. Omitted legacy values use 35. */
+    volume?: number;
 }
 
 export type ThrowAdmission =
@@ -52,6 +56,14 @@ export type TauntDelivery = ThrowDelivery;
 export type TauntAdmission = ThrowAdmission;
 
 export const TAUNT_TTL_MS = 15000;
+
+export const DEFAULT_TAUNT_VOLUME = 35;
+
+export const isTauntVolume = (value: unknown): value is number =>
+    typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 100;
+
+export const getTauntVolume = (value: unknown): number =>
+    isTauntVolume(value) ? value : DEFAULT_TAUNT_VOLUME;
 
 /**
  * Per-reward food-residue lifetime after impact, including its fade. It does not
@@ -105,6 +117,7 @@ export const isThrowableId = (value: unknown): value is ThrowableId =>
 export const isThrowItemSettings = (value: unknown): value is ThrowItemSettings => {
     const settings = value as ThrowItemSettings;
     if (!settings || settings.positionSelection?.type !== "random") return false;
+    if (settings.volume !== undefined && !isTauntVolume(settings.volume)) return false;
     // Omitted splat duration is valid legacy data; a supplied value must be in range.
     if (settings.splatDurationMs !== undefined && !isTauntSplatDurationMs(settings.splatDurationMs)) {
         return false;
