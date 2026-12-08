@@ -169,7 +169,7 @@ export const props = [
         id: "present",
         name: "Present",
         icon: "🎁",
-        description: "A wrapped gift that bounces off in confetti.",
+        description: "A Christmas present that jingles off in confetti and snowflakes.",
     },
 ] as const;
 export type PropId = (typeof props)[number]["id"];
