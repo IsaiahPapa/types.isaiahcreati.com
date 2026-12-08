@@ -107,6 +107,12 @@ export const foods = [
         icon: "🎈",
         description: "Bursts into a splash of water.",
     },
+    {
+        id: "snowball",
+        name: "Snowball",
+        icon: "❄️",
+        description: "Bursts into powdery snow and glittering flakes.",
+    },
 ] as const;
 
 export type FoodId = (typeof foods)[number]["id"];
@@ -153,6 +159,18 @@ export const props = [
         icon: "🧻",
         description: "A rolling paper bounce.",
     },
+    {
+        id: "coal",
+        name: "Lump of coal",
+        icon: "🪨",
+        description: "A dusty bonk that leaves a sooty smudge.",
+    },
+    {
+        id: "present",
+        name: "Present",
+        icon: "🎁",
+        description: "A Christmas present that jingles off in confetti and snowflakes.",
+    },
 ] as const;
 export type PropId = (typeof props)[number]["id"];
 export const throwables = [...foods, ...props];
@@ -170,4 +188,7 @@ export const throwableAliases: Partial<Record<ThrowableId, readonly string[]>> =
     pumpkin_italian: ["italian pumpkin"],
     pie: ["pie", "custard pie", "pie in the face"],
     water_balloon: ["balloon", "waterballoon", "water"],
+    snowball: ["snow", "snow ball"],
+    coal: ["coal", "lump", "lump of coal"],
+    present: ["present", "gift", "gift box"],
 };
