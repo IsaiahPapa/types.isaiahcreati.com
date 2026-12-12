@@ -90,6 +90,12 @@ export const foods = [
         description: "A Synty white pumpkin with a compact splat.",
     },
     {
+        id: "lemon",
+        name: "Lemon",
+        icon: "🍋",
+        description: "A Synty lemon with a sour, juicy citrus splat.",
+    },
+    {
         id: "egg",
         name: "Egg",
         icon: "🥚",
@@ -188,6 +194,7 @@ export const throwableAliases: Partial<Record<ThrowableId, readonly string[]>> =
     pumpkin_italian: ["italian pumpkin"],
     pie: ["pie", "custard pie", "pie in the face"],
     water_balloon: ["balloon", "waterballoon", "water"],
+    lemon: ["lemons", "citrus"],
     snowball: ["snow", "snow ball"],
     coal: ["coal", "lump", "lump of coal"],
     present: ["present", "gift", "gift box"],
